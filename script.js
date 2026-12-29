@@ -1,652 +1,278 @@
-/*
-  PHARMAFOLIO — EDIT THIS FILE TO UPDATE YOUR PORTFOLIO.
+/* ==========================================================
+   Pharmafolio: interactions (vanilla JavaScript)
+   ========================================================== */
 
-  Replace sample text with your own verified experience.
-  Never claim a lab skill, internship, certificate or achievement
-  you have not actually earned.
-*/
-
-
-// ====================================
-// 1. PERSONAL PROFILE
-// ====================================
-
+/* ---------- EDIT YOUR DETAILS HERE ----------
+   Leave a value as "" until you have it.                    */
 const PROFILE = {
-
-  name: "Your Name",
-
-  location: "India",
-
-  course: "Bachelor of Pharmacy (B.Pharm)",
-
-  year: "1st Year",
-
-  college: "Add your college name",
-
-  interests: "Pharmaceutics · Pharmacology · Research",
-
-  research: "Interested in how medicines are developed, formulated, evaluated and used to improve health outcomes.",
-
-  email: "your.email@example.com",
-
-  linkedin: "https://www.linkedin.com/in/your-profile",
-
-  brand: "PHARMA.FOLIO",
-
-  status: "B.PHARM STUDENT · CLASS OF 2029"
-
+  name: "",        // e.g. "Priya Sharma"
+  email: "",       // e.g. "you@example.com"  (this will be public)
+  linkedin: "",    // full address, starting with https://
+  github: "",      // full address, starting with https://
+  resumeFile: ""   // e.g. "resume.pdf" after uploading it next to index.html
 };
 
-
-// ====================================
-// 2. FOUR-YEAR ACADEMIC JOURNEY
-// ====================================
-
-const JOURNEY = [
-
-  {
-    year: "01",
-    title: "First year",
-    state: "CURRENT CHAPTER",
-    current: true,
-    desc: "Build foundations in pharmaceutical sciences, chemistry, biology and the language of healthcare."
-  },
-
-  {
-    year: "02",
-    title: "Second year",
-    state: "UP NEXT",
-    desc: "Expand core subject knowledge and document new practical work, projects and skills."
-  },
-
-  {
-    year: "03",
-    title: "Third year",
-    state: "ON THE HORIZON",
-    desc: "Grow through advanced subjects, deeper laboratory learning and research exploration."
-  },
-
-  {
-    year: "04",
-    title: "Final year",
-    state: "THE NEXT CHAPTER",
-    desc: "Bring learning together through projects, industry exposure and professional preparation."
-  }
-
-];
-
-
-// ====================================
-// 3. PROJECTS
-// ====================================
-
-const PROJECTS = [
-
-  {
-    title: "Pharmaceutical science notebook",
-
-    category: "Academic",
-
-    year: "Year 1",
-
-    icon: "✧",
-
-    summary: "A structured collection of concepts, diagrams and reflections developed during coursework.",
-
-    detail: "Use this case study to explain the academic question, your approach, references consulted, key learning and what you would explore next. Replace this sample with a project you have genuinely completed."
-  },
-
-  {
-    title: "Dosage form concept study",
-
-    category: "Research",
-
-    year: "Year 1",
-
-    icon: "⌬",
-
-    summary: "An introductory exploration of dosage forms, their purpose and factors that influence medicine delivery.",
-
-    detail: "Describe the topic, learning objective, sources used and your conclusions. Do not present a classroom exercise as original research."
-  },
-
-  {
-    title: "Science communication poster",
-
-    category: "Creative",
-
-    year: "Year 1",
-
-    icon: "✳",
-
-    summary: "A visual learning resource designed to communicate a pharmaceutical concept clearly.",
-
-    detail: "Add the audience, the scientific concept, your design process and the feedback received. Include a link to the poster if you publish it."
-  }
-
-];
-
-
-// ====================================
-// 4. LABORATORY LOGBOOK
-// ====================================
-
-const LAB_LOG = [
-
-  {
-    symbol: "⌁",
-    tag: "PRACTICAL LOG · ADD YOUR DATE",
-    title: "Your first practical entry",
-    desc: "Record the experiment or practical session, your role, the equipment used and the key learning. Replace this sample."
-  },
-
-  {
-    symbol: "◉",
-    tag: "SKILL RECORD · VERIFIED ONLY",
-    title: "Skills developed",
-    desc: "Add techniques you have personally practised, with your level of experience and a brief context."
-  },
-
-  {
-    symbol: "✧",
-    tag: "REFLECTION",
-    title: "What I learned",
-    desc: "A short reflection on accuracy, safety, documentation, teamwork or scientific thinking."
-  }
-
-];
-
-
-// ====================================
-// 5. PHARMACEUTICAL KNOWLEDGE
-// ====================================
-
-const NOTES = [
-
-  {
-    symbol: "⚗",
-    tag: "FOUNDATIONS",
-    title: "What is pharmaceutics?",
-    desc: "An introductory note on the science of dosage forms and medicine delivery. Add your own explanation and trusted references."
-  },
-
-  {
-    symbol: "◌",
-    tag: "STUDY NOTE",
-    title: "Understanding dosage forms",
-    desc: "Compare dosage forms by route, design, advantages and limitations. Keep notes referenced and evidence-based."
-  },
-
-  {
-    symbol: "⌬",
-    tag: "REFLECTION",
-    title: "From classroom to laboratory",
-    desc: "Reflect on how theory connects to practical work, observation, accuracy and good documentation."
-  }
-
-];
-
-
-// ====================================
-// 6. DISPLAY PERSONAL DETAILS
-// ====================================
-
-document.querySelectorAll("[data-profile]").forEach(el => {
-
-  const key = el.dataset.profile;
-
-  if (PROFILE[key]) {
-    el.textContent = PROFILE[key];
-  }
-
-});
-
-
-document.querySelectorAll("[data-profile-link]").forEach(el => {
-
-  const key = el.dataset.profileLink;
-
-  if (key === "email") {
-    el.href = `mailto:${PROFILE.email}`;
-  }
-
-  if (key === "linkedin" && PROFILE.linkedin.startsWith("http")) {
-
-    el.href = PROFILE.linkedin;
-
-    el.target = "_blank";
-
-    el.rel = "noopener";
-
-  }
-
-});
-
-
-document.getElementById("yearNow").textContent =
-  new Date().getFullYear();
-
-
-// ====================================
-// 7. RENDER ACADEMIC JOURNEY
-// ====================================
-
-const journeyTrack = document.getElementById("journeyTrack");
-
-journeyTrack.innerHTML = JOURNEY.map(x => `
-
-  <article class="year-card ${x.current ? "current" : ""} reveal">
-
-    <span class="year-no">
-      B.PHARM / YEAR ${x.year}
-    </span>
-
-    <h3>${x.title}</h3>
-
-    <p>${x.desc}</p>
-
-    <span class="year-state">
-      ${x.state}
-    </span>
-
-  </article>
-
-`).join("");
-
-
-// ====================================
-// 8. PROJECT FILTERS
-// ====================================
-
-const filters = [
-  "All",
-  "Academic",
-  "Research",
-  "Creative"
-];
-
-const filterRoot =
-  document.getElementById("projectFilters");
-
-let activeFilter = "All";
-
-
-function renderFilters() {
-
-  filterRoot.innerHTML = filters.map(f => `
-
-    <button
-      class="filter-btn ${f === activeFilter ? "active" : ""}"
-      data-filter="${f}"
-      aria-pressed="${f === activeFilter}"
-    >
-      ${f}
-    </button>
-
-  `).join("");
-
-
-  filterRoot.querySelectorAll("button").forEach(b => {
-
-    b.addEventListener("click", () => {
-
-      activeFilter = b.dataset.filter;
-
-      renderFilters();
-
-      renderProjects();
-
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Toast message ---------- */
+let toastTimer;
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+/* ---------- Fill in profile details ---------- */
+if (PROFILE.name) $$("[data-name]").forEach(el => (el.textContent = PROFILE.name));
+if (PROFILE.email) $$("[data-email]").forEach(el => { el.textContent = PROFILE.email; el.classList.remove("ph"); });
+
+$$("[data-link]").forEach(link => {
+  const key = link.dataset.link;
+  const value = PROFILE[key];
+  if (value) {
+    link.href = key === "email" ? `mailto:${value}` : value;
+    if (key !== "email") { link.target = "_blank"; link.rel = "noopener"; }
+  } else {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showToast(`Add your ${link.textContent} address in script.js to turn on this link.`);
     });
-
-  });
-
-}
-
-
-// ====================================
-// 9. PROJECT CARDS
-// ====================================
-
-function escapeAttr(s) {
-
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;");
-
-}
-
-
-function renderProjects() {
-
-  const items = PROJECTS.filter(p =>
-
-    activeFilter === "All" ||
-    p.category === activeFilter
-
-  );
-
-
-  document.getElementById("projectGrid").innerHTML =
-
-    items.map(p => `
-
-      <article
-        class="project-card reveal"
-        tabindex="0"
-        role="button"
-        aria-label="View ${p.title}"
-        data-title="${escapeAttr(p.title)}"
-      >
-
-        <div class="project-top">
-
-          <span>
-            ${p.category.toUpperCase()} / ${p.year.toUpperCase()}
-          </span>
-
-          <span>↗</span>
-
-        </div>
-
-        <div class="project-icon">
-          ${p.icon}
-        </div>
-
-        <h3>${p.title}</h3>
-
-        <p>${p.summary}</p>
-
-        <div class="project-bottom">
-
-          <span>OPEN CASE STUDY</span>
-
-          <span>↗</span>
-
-        </div>
-
-      </article>
-
-    `).join("");
-
-
-  document.querySelectorAll(".project-card").forEach(card => {
-
-    const open = () => {
-
-      showProject(
-        PROJECTS.find(p => p.title === card.dataset.title)
-      );
-
-    };
-
-
-    card.addEventListener("click", open);
-
-
-    card.addEventListener("keydown", e => {
-
-      if (e.key === "Enter" || e.key === " ") {
-
-        e.preventDefault();
-
-        open();
-
-      }
-
-    });
-
-  });
-
-
-  observeReveals();
-
-}
-
-
-renderFilters();
-
-renderProjects();
-
-
-// ====================================
-// 10. LABORATORY LOGBOOK
-// ====================================
-
-document.getElementById("labList").innerHTML =
-
-  LAB_LOG.map(x => `
-
-    <article class="lab-item reveal">
-
-      <span class="lab-symbol">
-        ${x.symbol}
-      </span>
-
-      <div>
-
-        <small>${x.tag}</small>
-
-        <h4>${x.title}</h4>
-
-        <p>${x.desc}</p>
-
-      </div>
-
-    </article>
-
-  `).join("");
-
-
-// ====================================
-// 11. KNOWLEDGE LIBRARY
-// ====================================
-
-document.getElementById("knowledgeGrid").innerHTML =
-
-  NOTES.map(x => `
-
-    <article class="knowledge-card reveal">
-
-      <span class="knowledge-symbol">
-        ${x.symbol}
-      </span>
-
-      <small>${x.tag}</small>
-
-      <h3>${x.title}</h3>
-
-      <p>${x.desc}</p>
-
-    </article>
-
-  `).join("");
-
-
-// ====================================
-// 12. PROJECT DETAILS POPUP
-// ====================================
-
-const dialog =
-  document.getElementById("projectDialog");
-
-
-function showProject(p) {
-
-  if (!p) return;
-
-  document.getElementById("dialogContent").innerHTML = `
-
-    <span class="micro-label">
-      ${p.category.toUpperCase()} · ${p.year.toUpperCase()}
-    </span>
-
-    <h2>${p.title}</h2>
-
-    <p>${p.detail}</p>
-
-    <p>
-      <strong>Suggested case-study structure:</strong>
-      Objective · Background · Your contribution ·
-      Method / process · Outcome · References · Reflection.
-    </p>
-
-  `;
-
-  dialog.showModal();
-
-}
-
-
-document.getElementById("dialogClose").addEventListener("click", () => {
-
-  dialog.close();
-
-});
-
-
-dialog.addEventListener("click", e => {
-
-  if (e.target === dialog) {
-    dialog.close();
   }
-
 });
 
+if (PROFILE.resumeFile) {
+  const download = $("#resumeDownload");
+  download.href = PROFILE.resumeFile;
+  download.hidden = false;
+}
+$("#printResume").addEventListener("click", () => window.print());
+$("#year").textContent = new Date().getFullYear();
 
-// ====================================
-// 13. MOBILE NAVIGATION
-// ====================================
+/* ---------- Dark / light theme ---------- */
+const root = document.documentElement;
+const themeToggle = $("#themeToggle");
 
-const menuToggle =
-  document.getElementById("menuToggle");
-
-const mobileNav =
-  document.getElementById("mobileNav");
-
-
-menuToggle.addEventListener("click", () => {
-
-  const open = mobileNav.classList.toggle("open");
-
-  menuToggle.setAttribute("aria-expanded", String(open));
-
-});
-
-
-mobileNav.querySelectorAll("a").forEach(a => {
-
-  a.addEventListener("click", () => {
-
-    mobileNav.classList.remove("open");
-
-    menuToggle.setAttribute("aria-expanded", "false");
-
-  });
-
-});
-
-
-// ====================================
-// 14. DARK / LIGHT THEME
-// ====================================
-
-const themeToggle =
-  document.getElementById("themeToggle");
-
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+  $('meta[name="theme-color"]').content = theme === "dark" ? "#080b1f" : "#f4f5ff";
+}
+applyTheme(root.getAttribute("data-theme") || "dark");
 
 themeToggle.addEventListener("click", () => {
-
-  document.body.classList.toggle("light");
-
-  const light =
-    document.body.classList.contains("light");
-
-  themeToggle.textContent =
-    light ? "☾" : "☼";
-
-  document.querySelector('meta[name="theme-color"]').content =
-    light ? "#f5f7fc" : "#080b16";
-
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("pharmafolio-theme", next); } catch (e) { /* storage blocked */ }
 });
 
+/* ---------- Mobile navigation ---------- */
+const menuToggle = $("#menuToggle");
+const navLinks = $("#navLinks");
 
-// ====================================
-// 15. SCROLL PROGRESS BAR
-// ====================================
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navLinks.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+document.addEventListener("click", event => { if (!event.target.closest("#header")) setMenu(false); });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
+});
 
-const progress =
-  document.getElementById("scrollProgress");
+/* ---------- Scroll progress and active menu item ---------- */
+const sections = $$("main > section");
+const menuAnchors = $$("a", navLinks);
+let ticking = false;
 
+function onScroll() {
+  const max = root.scrollHeight - window.innerHeight;
+  $("#progressBar").style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
 
+  // The active section is the last one whose top has passed 35% of the screen
+  let current = sections[0];
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section;
+  });
+  if (max > 0 && window.scrollY >= max - 4) current = sections[sections.length - 1];
+
+  menuAnchors.forEach(a => {
+    const active = a.getAttribute("href") === `#${current.id}`;
+    a.classList.toggle("active", active);
+    if (active) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+  });
+  ticking = false;
+}
 window.addEventListener("scroll", () => {
-
-  const max =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  progress.style.width =
-    (max > 0 ? window.scrollY / max * 100 : 0) + "%";
-
+  if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
 }, { passive: true });
+window.addEventListener("resize", onScroll);
+onScroll();
 
-
-// ====================================
-// 16. SCROLL REVEAL ANIMATIONS
-// ====================================
-
-let revealObserver;
-
-
-function observeReveals() {
-
-  if (!("IntersectionObserver" in window)) {
-
-    document.querySelectorAll(".reveal").forEach(el => {
-
-      el.classList.add("visible");
-
-    });
-
-    return;
-
-  }
-
-
-  if (revealObserver) {
-
-    revealObserver.disconnect();
-
-  }
-
-
-  revealObserver = new IntersectionObserver(entries => {
-
+/* ---------- Reveal on scroll ---------- */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add("visible");
-
-        revealObserver.unobserve(entry.target);
-
-      }
-
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
     });
-
-  }, {
-
-    threshold: .12
-
-  });
-
-
-  document.querySelectorAll(".reveal:not(.visible)").forEach(el => {
-
-    revealObserver.observe(el);
-
-  });
-
+  }, { threshold: 0.08 });
+  $$(".reveal").forEach(el => observer.observe(el));
+} else {
+  $$(".reveal").forEach(el => el.classList.add("visible"));
 }
 
+/* ---------- Pointer glow on cards ---------- */
+$$(".card").forEach(card => {
+  card.addEventListener("pointermove", event => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+    card.style.setProperty("--my", `${event.clientY - box.top}px`);
+  });
+});
 
-observeReveals();
+/* ---------- Hero capsule ---------- */
+const capsule = $("#capsule");
+const capsuleInfo = $("#capsuleInfo");
+
+// Create the granules and give each a scatter position
+for (let i = 0; i < 14; i++) {
+  const dot = document.createElement("i");
+  dot.style.setProperty("--x", `${Math.round(Math.sin(i * 2.4) * 58)}px`);
+  dot.style.setProperty("--y", `${Math.round(Math.cos(i * 1.7) * 30)}px`);
+  if (!reduceMotion) dot.style.transitionDelay = `${i * 20}ms`;
+  $("#granules").appendChild(dot);
+}
+capsule.addEventListener("click", () => {
+  const open = capsule.classList.toggle("open");
+  capsule.setAttribute("aria-expanded", String(open));
+  capsule.setAttribute("aria-label", open ? "Close the capsule" : "Open the capsule");
+  capsuleInfo.textContent = open
+    ? "Inside: curiosity, careful lab work and patient safety."
+    : "Tap the capsule";
+});
+
+/* ---------- Year tabs (click and arrow keys) ---------- */
+const tabs = $$('[role="tab"]');
+
+function selectTab(tab) {
+  tabs.forEach(t => {
+    const selected = t === tab;
+    t.setAttribute("aria-selected", String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+  });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", event => {
+    const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    const next = tabs[(moves[event.key] + tabs.length) % tabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
+selectTab(tabs[0]);
+
+/* ---------- Project filters ---------- */
+const filterButtons = $$("[data-filter]");
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    $$(".project").forEach(card => {
+      card.hidden = button.dataset.filter !== "all" && card.dataset.category !== button.dataset.filter;
+      card.classList.add("visible");
+    });
+  });
+});
+
+/* ---------- Project pop-up ----------
+   data-dialog holds the lines, separated by "|"             */
+const dialog = $("#projectDialog");
+$$("[data-dialog]").forEach(button => {
+  button.addEventListener("click", () => {
+    $("#dialogTitle").textContent = $("h3", button.closest(".project")).textContent;
+    $("#dialogBody").replaceChildren(...button.dataset.dialog.split("|").map(line => {
+      const item = document.createElement("li");
+      item.textContent = line;
+      return item;
+    }));
+    dialog.showModal();
+  });
+});
+$("#dialogClose").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+/* ---------- Skill level meters ---------- */
+const LEVELS = ["Learning", "Practising", "Confident"];
+$$(".skill-list li").forEach(item => {
+  const level = Math.min(3, Math.max(1, Number(item.dataset.level) || 1));
+  const label = document.createElement("span");
+  label.className = "level";
+  label.textContent = LEVELS[level - 1];
+
+  const meter = document.createElement("span");
+  meter.className = "meter";
+  meter.setAttribute("aria-hidden", "true");
+  for (let i = 1; i <= 3; i++) {
+    const bar = document.createElement("i");
+    if (i <= level) bar.className = "on";
+    meter.appendChild(bar);
+  }
+  item.append(label, meter);
+});
+
+/* ---------- Contact form ----------
+   GitHub Pages has no server, so the form hands the message
+   to the visitor's own email app, or copies it.             */
+const form = $("#contactForm");
+const statusText = $("#formStatus");
+
+function getMessage() {
+  let firstInvalid = null;
+  $$("input, textarea", form).forEach(field => {
+    const valid = field.value.trim() !== "" && field.checkValidity();
+    field.setAttribute("aria-invalid", String(!valid));
+    if (!valid && !firstInvalid) firstInvalid = field;
+  });
+  if (firstInvalid) {
+    statusText.textContent = "Fill in all three fields with a valid email address.";
+    firstInvalid.focus();
+    return null;
+  }
+  const data = new FormData(form);
+  return {
+    subject: `Pharmafolio message from ${data.get("name").trim()}`,
+    body: `${data.get("message").trim()}\n\nFrom: ${data.get("name").trim()} (${data.get("email").trim()})`
+  };
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const message = getMessage();
+  if (!message) return;
+  if (!PROFILE.email) {
+    statusText.textContent = "The site owner has not added an email address yet. Use Copy message instead.";
+    return;
+  }
+  window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(message.subject)}&body=${encodeURIComponent(message.body)}`;
+  statusText.textContent = "Press send in your email app to finish. If nothing opened, use Copy message.";
+});
+
+$("#copyMsg").addEventListener("click", async () => {
+  const message = getMessage();
+  if (!message) return;
+  try {
+    await navigator.clipboard.writeText(`${message.subject}\n\n${message.body}`);
+    statusText.textContent = "Message copied.";
+  } catch (e) {
+    statusText.textContent = "Copying is blocked in this browser. Select the message text and copy it.";
+  }
+});
