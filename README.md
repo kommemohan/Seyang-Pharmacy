@@ -1,38 +1,95 @@
-# Pharmacy Student Portfolio
+# Pharmafolio — B.Pharm Portfolio v2
 
-A responsive, single-page portfolio starter for a first-year B.Pharm student. Built with plain HTML, CSS and JavaScript, and suitable for free GitHub Pages hosting.
+A responsive, animated, long-term portfolio starter
+for a pharmacy student.
+
+Built with plain HTML, CSS and JavaScript.
+Can be hosted free on GitHub Pages.
+
+## Features
+
+- Professional dark science-inspired design
+- Optional light theme
+- Responsive mobile navigation
+- Scroll progress indicator
+- Scroll reveal animations
+- B.Pharm four-year academic timeline
+- Filterable academic project cards
+- Expandable project case studies
+- Laboratory learning log
+- Pharmaceutical knowledge library
+- Certifications and internship sections
+- Research interests
+- Resume download
+- Contact links
+- Reduced-motion accessibility support
 
 ## Files
-- `index.html` — content and page structure
-- `style.css` — responsive dark navy / purple / blue design
-- `script.js` — mobile navigation and scroll reveal animations
-- `resume.pdf` — add your own PDF résumé here (not included)
 
-## Personalize before publishing
-Search all three files for square-bracket placeholders such as `[Your City, India]`, `[College / University Name]`, `[YEAR]` and replace them with accurate information.
-Also replace:
-- `Your Name`
-- `YN` in the header/footer with your initials
-- `your.email@example.com`
-- the LinkedIn URL with your own profile URL
-- project and knowledge-corner placeholder text with your own work
+index.html
+style.css
+script.js
+README.md
 
-If you do not have a résumé yet, either add a PDF named exactly `resume.pdf` in this folder or remove the résumé download button/section from `index.html`.
+## Personalisation
 
-## Publish with GitHub Pages
-1. Create or sign in to a GitHub account at https://github.com/
-2. Create a **Public** repository named exactly `YOUR-USERNAME.github.io` (replace with your GitHub username).
-3. Upload `index.html`, `style.css`, and `script.js` to the repository root. Upload `resume.pdf` too if you have one.
-4. Open repository **Settings → Pages**.
-5. Under **Build and deployment**, select **Deploy from a branch**.
-6. Choose branch **main** and folder **/(root)**, then Save.
-7. Wait a few minutes and visit `https://YOUR-USERNAME.github.io/`.
+Open script.js and edit the PROFILE object.
 
-## Updating later
-Edit a file locally or directly on GitHub, then commit the changes. GitHub Pages will publish the update automatically.
+Update your:
 
-## Notes
-- The Google Fonts link needs internet access; system fallback fonts are provided.
-- This is a static website. The email link opens the visitor's email app; it is not a server-powered contact form.
-- Keep patient information, private student IDs, home address and other sensitive details off the public site.
-- Only list qualifications, certificates, skills and experiences you genuinely have.
+- Name
+- Location
+- Course
+- Academic year
+- College
+- Interests
+- Research interests
+- Email
+- LinkedIn profile
+
+## Projects
+
+Update the PROJECTS array in script.js.
+
+Add your real academic projects,
+presentations and research explorations.
+
+## Laboratory experience
+
+Update the LAB_LOG array.
+
+Only include techniques and practical work
+you have actually completed or observed.
+
+## Knowledge library
+
+Update the NOTES array with your own
+pharmaceutical learning notes and references.
+
+## Resume
+
+Place your PDF file inside:
+
+assets/resume.pdf
+
+Create the assets folder if necessary.
+
+## Publishing
+
+1. Upload all website files to your GitHub repository.
+2. Commit changes to the main branch.
+3. GitHub Pages will automatically redeploy.
+4. Check Actions for deployment status.
+5. Refresh your website.
+
+## Important
+
+This is a static website.
+
+There is no database or admin dashboard.
+Portfolio entries are edited in script.js.
+
+Contact links open the visitor's email application.
+
+Never publish patient information or confidential
+college or laboratory material.
